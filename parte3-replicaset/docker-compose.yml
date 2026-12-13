@@ -1,0 +1,27 @@
+services:
+  mongo1:
+    image: mongo:7
+    container_name: mongo1
+    command: ["mongod", "--replSet", "rs-farmabajio", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./:/scripts:ro
+
+  mongo2:
+    image: mongo:7
+    container_name: mongo2
+    command: ["mongod", "--replSet", "rs-farmabajio", "--bind_ip_all"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - ./:/scripts:ro
+
+  mongo3:
+    image: mongo:7
+    container_name: mongo3
+    command: ["mongod", "--replSet", "rs-farmabajio", "--bind_ip_all"]
+    ports:
+      - "27019:27017"
+    volumes:
+      - ./:/scripts:ro

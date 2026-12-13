@@ -1,0 +1,1 @@
+rs.status().members.forEach(m=> print(m.name.padEnd(15), m.stateStr));
